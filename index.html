@@ -1,5 +1,16 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Saffron — Fine Dining</title>
+<meta name="description" content="Saffron — modern fine dining. Seasonal ingredients, signature dishes and unforgettable evenings since 2012.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0705'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='38' fill='%23ff7a1a' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Saffron — Fine Dining">
+<meta property="og:description" content="Modern cuisine, seasonal ingredients, unforgettable evenings. Reserve your table at Saffron.">
+<meta property="og:url" content="https://saffron-restaurant-one.vercel.app/">
+<meta property="og:image" content="https://saffron-restaurant-one.vercel.app/assets/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Saffron — Fine Dining">
+<meta name="twitter:description" content="Modern cuisine, seasonal ingredients, unforgettable evenings.">
+<meta name="twitter:image" content="https://saffron-restaurant-one.vercel.app/assets/hero.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
@@ -25,9 +36,7 @@ section{padding:64px 0}.tag{color:#ff7a1a;letter-spacing:4px;font-size:12px;text
 h2{font-family:"Playfair Display",serif;font-size:clamp(38px,4.5vw,60px);font-weight:500;margin:16px 0 18px}h2 em{color:#ff7a1a}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
 .card{background:#171009;border:1px solid #ffffff12;border-radius:22px;overflow:hidden;transition:.4s}.card:hover{transform:translateY(-10px);border-color:#ff7a1a66}
-.card .img{height:240px;background-size:300% 100%}.card:nth-child(1) .img{background-image:url(assets/dishes.jpg);background-position:0 50%}
-.card:nth-child(2) .img{background-image:url(assets/dishes.jpg);background-position:50% 50%}
-.card:nth-child(3) .img{background-image:url(assets/dishes.jpg);background-position:100% 50%}
+.card .img{overflow:hidden}.card .img img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;object-position:center;display:block}
 .card div:last-child{padding:24px}.card h3{font-family:"Playfair Display",serif;font-size:26px;font-weight:500}
 .price{color:#ff7a1a;font-family:"Playfair Display",serif;font-size:24px;float:right}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
@@ -56,13 +65,50 @@ h1{font-size:clamp(46px,5.6vw,84px)}
 #ring.big{width:64px;height:64px;background:#ff7a1a22}
 @media(hover:none){#cursor,#ring{display:none}}
 .card{transform-style:preserve-3d;will-change:transform}
-.card .img{transition:transform .6s}.card:hover .img{transform:scale(1.06)}
+.card .img img{transition:transform .6s}.card:hover .img img{transform:scale(1.06)}
 .links a{position:relative;padding:4px 0}.links a:after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:#ff7a1a;transition:.35s}
 .links a:hover:after{width:100%}
 .btn{position:relative;overflow:hidden}.btn:hover{box-shadow:0 14px 40px #f35d0477}
 .menuitem{transition:.35s;padding-left:0}.menuitem:hover{padding-left:16px;background:#ffffff06}
 .split img{transition:transform .8s}.split img:hover{transform:scale(1.02)}
 @media(max-width:860px){.hero{padding:120px 24px 60px}.plate img{width:92%}.badge{font-size:11px;padding:7px 12px}}
+</style>
+<style>
+/* Princess review fixes: anchors, footer, compact mobile hero */
+html{scroll-padding-top:92px}
+section[id],header[id]{scroll-margin-top:92px}
+.foot-credit{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;margin-top:34px;padding-top:24px;border-top:1px solid #ffffff14;font-size:14px}
+.foot-credit a{color:#ff9a3d}.foot-credit a:hover{text-decoration:underline}
+@media(max-width:860px){
+ .wrap{padding:0 20px}
+ .nav{height:64px}.logo{font-size:27px}.nav .btn{padding:10px 16px;font-size:14px}
+ .hero{min-height:auto;padding:96px 20px 34px;gap:10px;align-content:start}
+ .eyebrow{font-size:10px;letter-spacing:3px}
+ h1{font-size:clamp(42px,12.5vw,54px);margin:12px 0 10px;line-height:1}
+ .sub{font-size:15px;line-height:1.55}
+ .cta{gap:16px;margin:20px 0 16px;flex-wrap:wrap}.cta .btn{padding:13px 22px}
+ .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+ .stats b{font-size:25px}.stats span{font-size:11px;line-height:1.35;display:block}
+ .plate{margin-top:8px}
+ .plate img{width:80%;max-width:330px}
+ .badge{font-size:10px;padding:6px 10px}
+ .b1{top:4%;left:0}.b2{bottom:12%;right:0}.b3{bottom:0;left:6%}
+ section{padding:44px 0}
+ .split{gap:28px}
+ footer{padding:44px 0 28px}
+ .foot-credit{flex-direction:column;align-items:flex-start;gap:10px}
+}
+</style>
+<style>
+/* prefers-reduced-motion: static, no float/parallax/cursor motion */
+@media (prefers-reduced-motion: reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .plate{animation:none}
+ #cursor,#ring{display:none!important}
+ .card:hover,.btn:hover,.split img:hover,.card:hover .img img{transform:none}
+ .menuitem:hover{padding-left:0}
+}
 </style>
 </head><body><div id="cursor"></div><div id="ring"></div>
 <nav><div class="wrap nav"><a class="logo" href="#"><span>S</span>affron<small>FINE DINING</small></a>
@@ -80,9 +126,9 @@ h1{font-size:clamp(46px,5.6vw,84px)}
 
 <section id="dishes" class="wrap reveal"><p class="tag">Popular Dishes</p><h2>Guest <em>Favourites</em></h2>
 <div class="grid">
-<article class="card"><div class="img"></div><div><span class="price">$28</span><h3>Seared Scallops</h3><p class="muted">Hokkaido scallops, cauliflower, caviar</p></div></article>
-<article class="card"><div class="img"></div><div><span class="price">$42</span><h3>Wagyu Beef</h3><p class="muted">Charred wagyu, truffle jus, pommes purée</p></div></article>
-<article class="card"><div class="img"></div><div><span class="price">$24</span><h3>Smoked Salmon</h3><p class="muted">Cured salmon, fennel, citrus beurre blanc</p></div></article>
+<article class="card"><div class="img"><img src="assets/dish-scallops.webp" alt="Seared scallops" loading="lazy"></div><div><span class="price">$28</span><h3>Seared Scallops</h3><p class="muted">Hokkaido scallops, cauliflower, caviar</p></div></article>
+<article class="card"><div class="img"><img src="assets/dish-wagyu.webp" alt="Wagyu beef" loading="lazy"></div><div><span class="price">$42</span><h3>Wagyu Beef</h3><p class="muted">Charred wagyu, truffle jus, pommes purée</p></div></article>
+<article class="card"><div class="img"><img src="assets/dish-salmon.webp" alt="Smoked salmon" loading="lazy"></div><div><span class="price">$24</span><h3>Smoked Salmon</h3><p class="muted">Cured salmon, fennel, citrus beurre blanc</p></div></article>
 </div></section>
 
 <section id="about" class="wrap split reveal"><img src="assets/interior.jpg" alt="Restaurant interior">
@@ -117,7 +163,8 @@ h1{font-size:clamp(46px,5.6vw,84px)}
 
 <footer><div class="wrap"><a class="logo" href="#"><span>S</span>affron<small>FINE DINING</small></a>
 <p style="margin:20px 0">Modern cuisine, seasonal ingredients, unforgettable evenings.</p>
-<p>© 2027 Saffron Fine Dining. All rights reserved.</p></div></footer>
+<p>© 2027 Saffron Fine Dining. All rights reserved.</p>
+<div class="foot-credit"><span>Crafted by Pencil Prime</span><a href="https://burger-layers.vercel.app/">Next Project: Burger Layers →</a></div></div></footer>
 <script>
 const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('on')),{threshold:0,rootMargin:'0px 0px -5% 0px'});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
@@ -125,6 +172,8 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script>
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reducedMotion){
 gsap.registerPlugin(ScrollTrigger);
 // hero entrance
 gsap.from(".hero .eyebrow,.hero h1,.hero .sub,.hero .cta",{y:50,opacity:0,duration:1,stagger:.12,ease:"power3.out"});
@@ -170,5 +219,6 @@ document.querySelector('.hero').addEventListener('mousemove',e=>{
  const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);
  gsap.to('.plate img',{x:x*24,duration:.8});gsap.to('.badge',{x:x*-18,duration:.8});
 });
+}
 </script>
 </body></html>
