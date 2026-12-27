@@ -22,7 +22,7 @@ nav{position:fixed;inset:0 0 auto;z-index:50;background:rgba(10,7,5,.82);backdro
 .links{display:flex;gap:38px;font-size:15px}.links a:hover{color:#ff7a1a}
 .btn{display:inline-block;background:linear-gradient(135deg,#ff8a2a,#f35d04);color:#fff;padding:15px 30px;border-radius:999px;font-weight:600;transition:.3s;box-shadow:0 10px 35px #f35d0455}
 .btn:hover{transform:translateY(-3px)} .ghost{background:none;border:1px solid #ff7a1a88;box-shadow:none}
-.hero{min-height:100vh;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;padding:130px 0 70px;position:relative;background:radial-gradient(700px 500px at 78% 45%,#5a270866,transparent),radial-gradient(500px 400px at 10% 90%,#3d1c0666,transparent)}
+.hero{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;padding:130px 0 70px;position:relative;background:radial-gradient(700px 500px at 78% 45%,#5a270866,transparent),radial-gradient(500px 400px at 10% 90%,#3d1c0666,transparent)}
 .eyebrow{letter-spacing:4px;font-size:12px;color:#d8c3a5}.eyebrow:before{content:"— ";color:#ff7a1a}
 h1{font-family:"Playfair Display",serif;font-weight:500;font-size:clamp(58px,7.2vw,108px);line-height:.98;margin:22px 0}
 h1 em{color:#ff7a1a} .sub{color:#d9cbb6;line-height:1.7;max-width:480px;font-size:17px}
@@ -59,11 +59,12 @@ h1{font-size:clamp(46px,5.6vw,84px)}
 .plate img{width:86%;max-width:560px;margin:0 auto}
 .badge{position:absolute;background:rgba(23,16,9,.85);border:1px solid #ff7a1a55;color:#f3e9d7;padding:10px 18px;border-radius:999px;font-size:13px;backdrop-filter:blur(8px);z-index:2}
 .b1{top:12%;left:2%}.b2{bottom:16%;right:0}.b3{bottom:2%;left:12%}
-#cursor,#ring{position:fixed;top:0;left:0;pointer-events:none;z-index:999;border-radius:50%}
+#cursor,#ring{display:none;opacity:0;position:fixed;top:0;left:0;pointer-events:none;z-index:999;border-radius:50%;transition:opacity .3s}
+@media(hover:hover) and (pointer:fine){#cursor.on,#ring.on{display:block;opacity:1}}
 #cursor{width:8px;height:8px;background:#ff7a1a;transform:translate(-50%,-50%)}
 #ring{width:38px;height:38px;border:1.5px solid #ff7a1a99;transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s}
 #ring.big{width:64px;height:64px;background:#ff7a1a22}
-@media(hover:none){#cursor,#ring{display:none}}
+@media(hover:none),(pointer:coarse){#cursor,#ring{display:none!important}}
 .card{transform-style:preserve-3d;will-change:transform}
 .card .img img{transition:transform .6s}.card:hover .img img{transform:scale(1.06)}
 .links a{position:relative;padding:4px 0}.links a:after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:#ff7a1a;transition:.35s}
@@ -82,7 +83,7 @@ section[id],header[id]{scroll-margin-top:92px}
 @media(max-width:860px){
  .wrap{padding:0 20px}
  .nav{height:64px}.logo{font-size:27px}.nav .btn{padding:10px 16px;font-size:14px}
- .hero{min-height:auto;padding:96px 20px 34px;gap:10px;align-content:start}
+ .hero{min-height:100svh;padding:96px 20px 34px;gap:10px;align-content:start}
  .eyebrow{font-size:10px;letter-spacing:3px}
  h1{font-size:clamp(42px,12.5vw,54px);margin:12px 0 10px;line-height:1}
  .sub{font-size:15px;line-height:1.55}
@@ -110,6 +111,15 @@ section[id],header[id]{scroll-margin-top:92px}
  .menuitem:hover{padding-left:0}
 }
 </style>
+<style>
+/* Lenis smooth scroll + concept/demo disclosure */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:hidden}
+.demo-note{margin-top:18px;padding:14px 18px;border:1px solid #ff7a1a44;border-radius:14px;background:#ff7a1a0d;color:#d8c3a5;font-size:13px;line-height:1.65;max-width:760px}
+.demo-note b{color:#ff9a3d}
+</style>
 </head><body><div id="cursor"></div><div id="ring"></div>
 <nav><div class="wrap nav"><a class="logo" href="#"><span>S</span>affron<small>FINE DINING</small></a>
 <div class="links"><a href="#">Home</a><a href="#menu">Menu</a><a href="#about">About</a><a href="#dishes">Gallery</a><a href="#reserve">Contact</a></div>
@@ -122,16 +132,16 @@ section[id],header[id]{scroll-margin-top:92px}
 <div class="cta"><a class="btn" href="#reserve">Reserve a Table →</a><a class="view" href="#menu">▶ View Menu</a></div>
 <p><span class="rate">★★★★★</span> 4.9 <span class="muted">(2.4k Reviews) · Loved by food lovers</span></p>
 <div class="stats"><div><b>12+</b><span>Years of Excellence</span></div><div><b>25</b><span>Signature Dishes</span></div><div><b>★</b><span>Michelin Guide 2025</span></div></div>
-</div><div class="plate"><span class="badge b1">Fresh Ingredients</span><span class="badge b2">Chef Special</span><span class="badge b3">Est. 2012</span><img src="assets/hero.jpg" alt="Signature gourmet plate"></div></header>
+</div><div class="plate"><span class="badge b1">Fresh Ingredients</span><span class="badge b2">Chef Special</span><span class="badge b3">Est. 2012</span><img src="assets/hero.webp" alt="Signature gourmet plate" width="720" height="900" fetchpriority="high"></div></header>
 
 <section id="dishes" class="wrap reveal"><p class="tag">Popular Dishes</p><h2>Guest <em>Favourites</em></h2>
 <div class="grid">
-<article class="card"><div class="img"><img src="assets/dish-scallops.webp" alt="Seared scallops" loading="lazy"></div><div><span class="price">$28</span><h3>Seared Scallops</h3><p class="muted">Hokkaido scallops, cauliflower, caviar</p></div></article>
-<article class="card"><div class="img"><img src="assets/dish-wagyu.webp" alt="Wagyu beef" loading="lazy"></div><div><span class="price">$42</span><h3>Wagyu Beef</h3><p class="muted">Charred wagyu, truffle jus, pommes purée</p></div></article>
-<article class="card"><div class="img"><img src="assets/dish-salmon.webp" alt="Smoked salmon" loading="lazy"></div><div><span class="price">$24</span><h3>Smoked Salmon</h3><p class="muted">Cured salmon, fennel, citrus beurre blanc</p></div></article>
+<article class="card"><div class="img"><img src="assets/dish-scallops.webp" width="1400" height="1050" alt="Seared scallops" loading="lazy"></div><div><span class="price">$28</span><h3>Seared Scallops</h3><p class="muted">Hokkaido scallops, cauliflower, caviar</p></div></article>
+<article class="card"><div class="img"><img src="assets/dish-wagyu.webp" width="1400" height="1050" alt="Wagyu beef" loading="lazy"></div><div><span class="price">$42</span><h3>Wagyu Beef</h3><p class="muted">Charred wagyu, truffle jus, pommes purée</p></div></article>
+<article class="card"><div class="img"><img src="assets/dish-salmon.webp" width="1400" height="1050" alt="Smoked salmon" loading="lazy"></div><div><span class="price">$24</span><h3>Smoked Salmon</h3><p class="muted">Cured salmon, fennel, citrus beurre blanc</p></div></article>
 </div></section>
 
-<section id="about" class="wrap split reveal"><img src="assets/interior.jpg" alt="Restaurant interior">
+<section id="about" class="wrap split reveal"><img src="assets/interior.webp" alt="Restaurant interior" width="900" height="675" loading="lazy">
 <div><p class="tag">Our Story</p><h2>Where Every Plate <em>Tells a Story</em></h2>
 <p class="sub">Since 2012, Saffron has blended modern technique with seasonal ingredients, serving unforgettable evenings in a warm, elegant dining room.</p>
 <div class="stats"><div><b>40+</b><span>Expert Chefs</span></div><div><b>98%</b><span>Happy Guests</span></div></div></div></section>
@@ -145,7 +155,7 @@ section[id],header[id]{scroll-margin-top:92px}
 <section class="chef"><div class="wrap split reveal"><div><p class="tag">Chef Special</p>
 <h2>Meet Our <em>Head Chef</em></h2><p class="sub">Every dish is finished by hand, plated with precision, and served at the perfect moment. Taste the craft behind Saffron.</p>
 <p style="margin-top:26px"><a class="btn" href="#reserve">Book Chef's Table</a></p></div>
-<img src="assets/chef.jpg" alt="Head chef plating a dish"></div></section>
+<img src="assets/chef.webp" alt="Head chef plating a dish" width="800" height="1000" loading="lazy"></div></section>
 
 <section class="wrap reveal"><p class="tag">Testimonials</p><h2>Loved by <em>Food Lovers</em></h2>
 <div class="grid">
@@ -163,18 +173,33 @@ section[id],header[id]{scroll-margin-top:92px}
 
 <footer><div class="wrap"><a class="logo" href="#"><span>S</span>affron<small>FINE DINING</small></a>
 <p style="margin:20px 0">Modern cuisine, seasonal ingredients, unforgettable evenings.</p>
-<p>© 2027 Saffron Fine Dining. All rights reserved.</p>
+<p>© 2026 Saffron Fine Dining. All rights reserved.</p>
+<p class="demo-note"><b>Concept / demo website:</b> Saffron is a design concept created for portfolio demonstration. The ratings, review count (including &ldquo;2.4k Reviews&rdquo;), testimonials and the Michelin Guide mention shown on this page are illustrative sample content, not verified claims about a real restaurant.</p>
 <div class="foot-credit"><span>Crafted by Pencil Prime</span><a href="https://burger-layers.vercel.app/">Next Project: Burger Layers →</a></div></div></footer>
 <script>
 const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('on')),{threshold:0,rootMargin:'0px 0px -5% 0px'});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
+<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script>
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!reducedMotion){
 gsap.registerPlugin(ScrollTrigger);
+const finePointer=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+// Lenis smooth scroll synced with ScrollTrigger (native touch scrolling kept)
+if(window.Lenis){
+ const lenis=new Lenis({duration:1.15,smoothWheel:true});
+ lenis.on('scroll',ScrollTrigger.update);
+ gsap.ticker.add(t=>lenis.raf(t*1000));
+ gsap.ticker.lagSmoothing(0);
+ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const id=a.getAttribute('href'); if(id.length<2) return;
+  const target=document.querySelector(id); if(!target) return;
+  e.preventDefault(); lenis.scrollTo(target,{offset:-92});
+ }));
+}
 // hero entrance
 gsap.from(".hero .eyebrow,.hero h1,.hero .sub,.hero .cta",{y:50,opacity:0,duration:1,stagger:.12,ease:"power3.out"});
 gsap.from(".plate img",{scale:.8,opacity:0,rotate:-6,duration:1.4,ease:"power3.out"});
@@ -195,10 +220,11 @@ document.querySelectorAll("section").forEach(sec=>{
 document.querySelectorAll(".split img").forEach(img=>{
  gsap.fromTo(img,{y:40},{y:-40,ease:"none",scrollTrigger:{trigger:img,start:"top bottom",end:"bottom top",scrub:1}});
 });
-// cursor
+// cursor: real mouse / fine pointer only, never touch
 const cur=document.getElementById('cursor'),ring=document.getElementById('ring');
 let mx=0,my=0,rx=0,ry=0;
-addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+if(finePointer){
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';cur.classList.add('on');ring.classList.add('on')});
 (function loop(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop)})();
 document.querySelectorAll('a,button,.card,.menuitem').forEach(el=>{
  el.addEventListener('mouseenter',()=>ring.classList.add('big'));
@@ -219,6 +245,7 @@ document.querySelector('.hero').addEventListener('mousemove',e=>{
  const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);
  gsap.to('.plate img',{x:x*24,duration:.8});gsap.to('.badge',{x:x*-18,duration:.8});
 });
+} // end finePointer (cursor, magnetic, tilt, mouse parallax)
 }
 </script>
 </body></html>
