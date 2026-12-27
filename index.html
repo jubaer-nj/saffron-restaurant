@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saffron — Fine Dining</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:#0a0705;color:#f3e9d7;font-family:Inter,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}.wrap{max-width:1280px;margin:auto;padding:0 32px}
+nav{position:fixed;inset:0 0 auto;z-index:50;background:rgba(10,7,5,.82);backdrop-filter:blur(14px);border-bottom:1px solid #ffffff14}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.logo{font-family:"Playfair Display",serif;font-size:34px}.logo span{color:#ff7a1a}.logo small{display:block;font-family:Inter;font-size:9px;letter-spacing:5px;color:#cbb99d}
+.links{display:flex;gap:38px;font-size:15px}.links a:hover{color:#ff7a1a}
+.btn{display:inline-block;background:linear-gradient(135deg,#ff8a2a,#f35d04);color:#fff;padding:15px 30px;border-radius:999px;font-weight:600;transition:.3s;box-shadow:0 10px 35px #f35d0455}
+.btn:hover{transform:translateY(-3px)} .ghost{background:none;border:1px solid #ff7a1a88;box-shadow:none}
+.hero{min-height:100vh;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;padding:130px 0 70px;position:relative;background:radial-gradient(700px 500px at 78% 45%,#5a270866,transparent),radial-gradient(500px 400px at 10% 90%,#3d1c0666,transparent)}
+.eyebrow{letter-spacing:4px;font-size:12px;color:#d8c3a5}.eyebrow:before{content:"— ";color:#ff7a1a}
+h1{font-family:"Playfair Display",serif;font-weight:500;font-size:clamp(58px,7.2vw,108px);line-height:.98;margin:22px 0}
+h1 em{color:#ff7a1a} .sub{color:#d9cbb6;line-height:1.7;max-width:480px;font-size:17px}
+.cta{display:flex;gap:22px;align-items:center;margin:34px 0}.view{border-bottom:1px solid #ffffff55;padding-bottom:3px}
+.rate{color:#ff9a3d;letter-spacing:3px}.muted{color:#bfae97;font-size:14px}
+.stats{display:flex;gap:44px;margin-top:38px}.stats b{font-family:"Playfair Display",serif;font-size:34px;font-weight:500;display:block}.stats span{font-size:13px;color:#bfae97}
+.plate{position:relative;animation:float 6s ease-in-out infinite}
+.plate img{width:112%;max-width:none;margin-left:-6%;mix-blend-mode:lighten;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 98%);mask-image:radial-gradient(closest-side,#000 62%,transparent 98%)}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(-18px) rotate(.5deg)}}
+section{padding:110px 0}.tag{color:#ff7a1a;letter-spacing:4px;font-size:12px;text-transform:uppercase}
+h2{font-family:"Playfair Display",serif;font-size:clamp(38px,4.5vw,60px);font-weight:500;margin:16px 0 18px}h2 em{color:#ff7a1a}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.card{background:#171009;border:1px solid #ffffff12;border-radius:22px;overflow:hidden;transition:.4s}.card:hover{transform:translateY(-10px);border-color:#ff7a1a66}
+.card .img{height:240px;background-size:300% 100%}.card:nth-child(1) .img{background-image:url(assets/dishes.jpg);background-position:0 50%}
+.card:nth-child(2) .img{background-image:url(assets/dishes.jpg);background-position:50% 50%}
+.card:nth-child(3) .img{background-image:url(assets/dishes.jpg);background-position:100% 50%}
+.card div:last-child{padding:24px}.card h3{font-family:"Playfair Display",serif;font-size:26px;font-weight:500}
+.price{color:#ff7a1a;font-family:"Playfair Display",serif;font-size:24px;float:right}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.split img{width:100%;border-radius:26px;aspect-ratio:4/3;object-fit:cover}
+.menuitem{display:flex;justify-content:space-between;gap:20px;padding:22px 0;border-bottom:1px dashed #ffffff22}
+.menuitem h3{font-family:"Playfair Display",serif;font-weight:500;font-size:24px}.menuitem p{color:#bfae97;margin-top:6px}
+.chef{background:linear-gradient(120deg,#1c0f06,#0a0705)} .chef img{aspect-ratio:4/5}
+.quote{background:#171009;border:1px solid #ffffff12;border-radius:22px;padding:32px}.quote p{line-height:1.8;color:#e6d8c2}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
+input,select{background:#171009;border:1px solid #ffffff22;color:#f3e9d7;padding:16px;border-radius:14px;font:inherit;width:100%}
+footer{border-top:1px solid #ffffff14;padding:60px 0 34px;color:#bfae97}
+.reveal{opacity:0;transform:translateY(36px);transition:1s cubic-bezier(.2,.7,.2,1)}.reveal.on{opacity:1;transform:none}
+@media(max-width:860px){.links{display:none}.hero,.split{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.plate img{width:100%;margin:0}.stats{gap:24px;flex-wrap:wrap}form{grid-template-columns:1fr}}
+</style></head><body>
+<nav><div class="wrap nav"><a class="logo" href="#"><span>S</span>affron<small>FINE DINING</small></a>
+<div class="links"><a href="#">Home</a><a href="#menu">Menu</a><a href="#about">About</a><a href="#dishes">Gallery</a><a href="#reserve">Contact</a></div>
+<a class="btn ghost" href="#reserve">Reserve ↗</a></div></nav>
+
+<header class="wrap hero"><div>
+<p class="eyebrow">MODERN CUISINE • EST. 2012</p>
+<h1>Taste the<br><em>Art of</em><br>Fine Dining</h1>
+<p class="sub">An unforgettable journey of flavor, craftsmanship, and seasonal ingredients, where every plate tells a story.</p>
+<div class="cta"><a class="btn" href="#reserve">Reserve a Table →</a><a class="view" href="#menu">▶ View Menu</a></div>
+<p><span class="rate">★★★★★</span> 4.9 <span class="muted">(2.4k Reviews) · Loved by food lovers</span></p>
+<div class="stats"><div><b>12+</b><span>Years of Excellence</span></div><div><b>25</b><span>Signature Dishes</span></div><div><b>★</b><span>Michelin Guide 2025</span></div></div>
+</div><div class="plate"><img src="assets/hero.jpg" alt="Signature gourmet plate"></div></header>
+
+<section id="dishes" class="wrap reveal"><p class="tag">Popular Dishes</p><h2>Guest <em>Favourites</em></h2>
+<div class="grid">
+<article class="card"><div class="img"></div><div><span class="price">$28</span><h3>Seared Scallops</h3><p class="muted">Hokkaido scallops, cauliflower, caviar</p></div></article>
+<article class="card"><div class="img"></div><div><span class="price">$42</span><h3>Wagyu Beef</h3><p class="muted">Charred wagyu, truffle jus, pommes purée</p></div></article>
+<article class="card"><div class="img"></div><div><span class="price">$24</span><h3>Smoked Salmon</h3><p class="muted">Cured salmon, fennel, citrus beurre blanc</p></div></article>
+</div></section>
+
+<section id="about" class="wrap split reveal"><img src="assets/interior.jpg" alt="Restaurant interior">
+<div><p class="tag">Our Story</p><h2>Where Every Plate <em>Tells a Story</em></h2>
+<p class="sub">Since 2012, Saffron has blended modern technique with seasonal ingredients, serving unforgettable evenings in a warm, elegant dining room.</p>
+<div class="stats"><div><b>40+</b><span>Expert Chefs</span></div><div><b>98%</b><span>Happy Guests</span></div></div></div></section>
+
+<section id="menu" class="wrap reveal"><p class="tag">Menu Highlights</p><h2>Chef's <em>Selection</em></h2>
+<div class="menuitem"><div><h3>Saffron Duck Breast</h3><p>Orange glaze, asparagus, microgreens</p></div><span class="price">$36</span></div>
+<div class="menuitem"><div><h3>Truffle Risotto</h3><p>Black truffle, parmesan, wild mushroom</p></div><span class="price">$29</span></div>
+<div class="menuitem"><div><h3>Charred Octopus</h3><p>Smoked paprika, lemon, herb oil</p></div><span class="price">$31</span></div>
+<div class="menuitem"><div><h3>Valrhona Fondant</h3><p>Salted caramel, vanilla bean ice cream</p></div><span class="price">$16</span></div></section>
+
+<section class="chef"><div class="wrap split reveal"><div><p class="tag">Chef Special</p>
+<h2>Meet Our <em>Head Chef</em></h2><p class="sub">Every dish is finished by hand, plated with precision, and served at the perfect moment. Taste the craft behind Saffron.</p>
+<p style="margin-top:26px"><a class="btn" href="#reserve">Book Chef's Table</a></p></div>
+<img src="assets/chef.jpg" alt="Head chef plating a dish"></div></section>
+
+<section class="wrap reveal"><p class="tag">Testimonials</p><h2>Loved by <em>Food Lovers</em></h2>
+<div class="grid">
+<div class="quote"><p class="rate">★★★★★</p><p>"The duck breast was a work of art. Best fine dining experience in the city."</p><p class="muted" style="margin-top:16px">Sarah Mitchell</p></div>
+<div class="quote"><p class="rate">★★★★★</p><p>"Beautiful room, warm service, unforgettable flavours. We will be back."</p><p class="muted" style="margin-top:16px">David Rahman</p></div>
+<div class="quote"><p class="rate">★★★★★</p><p>"Every plate looked like a painting and tasted even better."</p><p class="muted" style="margin-top:16px">Ayesha Khan</p></div>
+</div></section>
+
+<section id="reserve" class="wrap split reveal"><div><p class="tag">Reservation</p>
+<h2>Reserve Your <em>Table</em></h2><p class="sub">Open every day, 11 AM to 11 PM. Book your evening at Saffron.</p></div>
+<form onsubmit="event.preventDefault();this.innerHTML='<h3 style=font-family:Playfair_Display,serif;font-size:28px>Thank you. Your table request is received.</h3>'">
+<input required placeholder="Your name"><input required type="tel" placeholder="Phone number">
+<input required type="date"><select><option>2 Guests</option><option>4 Guests</option><option>6 Guests</option><option>8+ Guests</option></select>
+<button class="btn" style="border:0;cursor:pointer">Reserve Now →</button></form></section>
+
+<footer><div class="wrap"><a class="logo" href="#"><span>S</span>affron<small>FINE DINING</small></a>
+<p style="margin:20px 0">Modern cuisine, seasonal ingredients, unforgettable evenings.</p>
+<p>© 2027 Saffron Fine Dining. All rights reserved.</p></div></footer>
+<script>
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('on')),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script></body></html>
